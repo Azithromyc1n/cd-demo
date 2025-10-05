@@ -10,4 +10,9 @@ public class myController {
     public String hello(){
         return "hello! this is a demo";
     }
+
+    @GetMapping("/health")
+    public String health() {
+        return "OK";
+    }
 }
