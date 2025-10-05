@@ -46,14 +46,15 @@ pipeline {
 
                            # 启动新应用 - 使用 nohup 和 disown 确保进程独立
                            cd ${DEPLOY_PATH}
+                           BUILD_ID=dontKillMe
                            nohup java -jar app.jar --server.port=8081 --server.address=0.0.0.0 > app.log 2>&1 &
                            sleep 10
 
                            # 验证应用是否在运行
                            if ps aux | grep "app.jar" | grep -v grep; then
-                               echo "✅ 应用启动成功"
+                               echo "应用启动成功"
                            else
-                               echo "❌ 应用启动失败，查看日志："
+                               echo "应用启动失败，查看日志："
                                cat app.log
                                exit 1
                            fi
