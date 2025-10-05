@@ -7,7 +7,7 @@ pipeline {
 
     environment {
         JAR_NAME = 'demo/target/demo-1.0-SNAPSHOT.jar'
-        DEPLOY_PATH = '/app/jenkins/hello-demo'
+        DEPLOY_PATH = '/var/jenkins_home/deployments/hello-demo'
     }
 
     stages {
