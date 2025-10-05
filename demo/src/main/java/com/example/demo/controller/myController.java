@@ -15,4 +15,9 @@ public class myController {
     public String health() {
         return "OK";
     }
+
+    @GetMapping("/info")
+    public String getInfo(){
+        return "jenkins + git + docker CI/CD";
+    }
 }

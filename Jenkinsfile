@@ -6,6 +6,7 @@ pipeline {
     }
 
     environment {
+        BUILD_ID = 'dontKillMe'
         JAR_NAME = 'demo/target/demo-1.0-SNAPSHOT.jar'
         DEPLOY_PATH = '/var/jenkins_home/deployments/hello-demo'
     }
@@ -46,7 +47,7 @@ pipeline {
 
                            # 启动新应用 - 使用 nohup 和 disown 确保进程独立
                            cd ${DEPLOY_PATH}
-                           BUILD_ID=dontKillMe
+
                            nohup java -jar app.jar --server.port=8081 --server.address=0.0.0.0 > app.log 2>&1 &
                            sleep 10
 
