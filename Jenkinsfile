@@ -37,7 +37,7 @@ pipeline {
 
                         pkill -f "app.jar" || true
 
-                        /opt/jdk-17/bin/java -jar app.jar > app.log 2>&1 &
+                        /opt/java/openjdk/bin/java -jar app.jar > app.log 2>&1 &
                         echo "应用启动中..."
                     """
                 }
