@@ -30,16 +30,34 @@ pipeline {
         stage('Deploy') {
             steps {
                 script {
-                    sh """
-                        mkdir -p ${DEPLOY_PATH}
-                        cp ${JAR_NAME} ${DEPLOY_PATH}/app.jar
-                        cd ${DEPLOY_PATH}
+                       sh """
+                           # 停止旧应用
+                           echo "停止旧应用..."
+                           pkill -f "app.jar" || true
+                           sleep 5
+                           pkill -9 -f "app.jar" || true
+                           sleep 3
 
-                        pkill -f "app.jar" || true
+                           # 确保部署目录存在
+                           mkdir -p ${DEPLOY_PATH}
 
-                        /opt/java/openjdk/bin/java -jar app.jar > app.log 2>&1 &
-                        echo "应用启动中..."
-                    """
+                           # 复制新的JAR文件
+                           cp ${JAR_NAME} ${DEPLOY_PATH}/app.jar
+
+                           # 启动新应用 - 使用 nohup 和 disown 确保进程独立
+                           cd ${DEPLOY_PATH}
+                           nohup java -jar app.jar --server.port=8081 --server.address=0.0.0.0 > app.log 2>&1 &
+                           sleep 10
+
+                           # 验证应用是否在运行
+                           if ps aux | grep "app.jar" | grep -v grep; then
+                               echo "✅ 应用启动成功"
+                           else
+                               echo "❌ 应用启动失败，查看日志："
+                               cat app.log
+                               exit 1
+                           fi
+                       """
                 }
             }
         }
